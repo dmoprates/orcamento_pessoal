@@ -1,0 +1,390 @@
+/* ===================================================================
+   Orçamento pessoal — redesign "livro-caixa"
+   Paleta e tipografia derivadas do universo de cadernetas contábeis.
+=================================================================== */
+
+:root {
+  --papel: #EFF3EC;
+  --papel-alt: #E5EBE1;
+  --tinta: #1F2A24;
+  --tinta-suave: #5B6B5F;
+  --linha: #C7D3C7;
+  --vermelho: #A13D2E;
+  --vermelho-escuro: #7E2F23;
+  --verde: #2F5233;
+  --branco: #FBFCFA;
+
+  --serif: "Lora", Georgia, serif;
+  --mono: "IBM Plex Mono", "Courier New", monospace;
+  --sans: "Inter", -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--sans);
+  line-height: 1.5;
+  background-image:
+    linear-gradient(var(--linha) 1px, transparent 1px);
+  background-size: 100% 2.4rem;
+  background-attachment: local;
+}
+
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ---------- Cabeçalho / navegação ---------- */
+
+header.topo {
+  background: var(--branco);
+  border-bottom: 3px double var(--tinta);
+  padding: 1.75rem 0 1.25rem;
+}
+
+.marca {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--tinta);
+}
+
+.marca svg { flex-shrink: 0; }
+
+.marca-texto h1 {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+.marca-texto span {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+  margin-top: 0.15rem;
+}
+
+nav.abas {
+  margin-top: 1.25rem;
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--linha);
+}
+
+nav.abas a {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  color: var(--tinta-suave);
+  text-decoration: none;
+  padding: 0.5rem 0.9rem;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+nav.abas a:hover { color: var(--tinta); }
+
+nav.abas a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--verde);
+  outline-offset: 2px;
+}
+
+nav.abas a.ativa {
+  color: var(--vermelho);
+  border-bottom-color: var(--vermelho);
+  font-weight: 600;
+}
+
+/* ---------- Corpo ---------- */
+
+main { padding: 2.5rem 0 4rem; }
+
+.titulo-secao {
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  font-weight: 600;
+  margin: 0 0 0.35rem;
+}
+
+.subtitulo {
+  color: var(--tinta-suave);
+  font-size: 0.92rem;
+  margin: 0 0 2rem;
+}
+
+/* Folha / ficha de lançamento */
+.ficha {
+  background: var(--branco);
+  border: 1px solid var(--linha);
+  border-radius: 2px;
+  box-shadow: 0 1px 0 var(--linha), 0 8px 24px -18px rgba(31, 42, 36, 0.35);
+  padding: 2rem;
+  position: relative;
+}
+
+.ficha::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 2.25rem; bottom: 0;
+  width: 1px;
+  background: repeating-linear-gradient(
+    to bottom, var(--vermelho) 0 6px, transparent 6px 12px
+  );
+  opacity: 0.35;
+}
+
+.linha-campos {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.grid-data { grid-template-columns: 1fr 1.4fr 0.8fr 1.6fr; }
+.grid-desc { grid-template-columns: 2.4fr 1fr; }
+
+@media (max-width: 720px) {
+  .grid-data, .grid-desc { grid-template-columns: 1fr; }
+}
+
+label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+  margin-bottom: 0.35rem;
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  color: var(--tinta);
+  background: var(--papel-alt);
+  border: 1px solid var(--linha);
+  border-radius: 2px;
+  padding: 0.6rem 0.7rem;
+}
+
+.campo input::placeholder { color: #94A199; }
+
+.campo input:focus,
+.campo select:focus { background: var(--branco); }
+
+.campo-valor input,
+.campo-valor { font-family: var(--mono); }
+
+.acoes {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--linha);
+}
+
+button.btn {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--branco);
+  background: var(--vermelho);
+  border: none;
+  border-radius: 2px;
+  padding: 0.65rem 1.4rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+button.btn:hover { background: var(--vermelho-escuro); }
+
+button.btn.secundario {
+  background: var(--verde);
+}
+button.btn.secundario:hover { background: #223e26; }
+
+/* ---------- Barra de filtros (Consulta) ---------- */
+
+.filtros {
+  background: var(--branco);
+  border: 1px solid var(--linha);
+  border-radius: 2px;
+  padding: 1.25rem 1.5rem 1.5rem;
+  margin-bottom: 2rem;
+}
+
+/* ---------- Tabela / ledger ---------- */
+
+.ledger-wrap {
+  background: var(--branco);
+  border: 1px solid var(--linha);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+table.ledger {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table.ledger thead th {
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+  padding: 0.85rem 1rem;
+  border-bottom: 2px solid var(--tinta);
+}
+
+table.ledger thead th.col-valor { text-align: right; }
+table.ledger thead th.col-acao { width: 2.5rem; }
+
+table.ledger tbody td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--linha);
+  font-size: 0.92rem;
+  vertical-align: middle;
+}
+
+table.ledger tbody tr:last-child td { border-bottom: none; }
+
+table.ledger tbody td.col-valor {
+  text-align: right;
+  font-family: var(--mono);
+  color: var(--vermelho);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+table.ledger tbody td.col-data {
+  font-family: var(--mono);
+  color: var(--tinta-suave);
+  white-space: nowrap;
+}
+
+table.ledger tfoot td {
+  padding: 0.9rem 1rem;
+  font-family: var(--serif);
+  font-weight: 700;
+  border-top: 3px double var(--tinta);
+}
+
+table.ledger tfoot td.col-valor {
+  font-family: var(--mono);
+  color: var(--tinta);
+  text-align: right;
+}
+
+.tag-tipo {
+  display: inline-block;
+  font-size: 0.78rem;
+  color: var(--tinta-suave);
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  padding: 0.15rem 0.65rem;
+}
+
+.btn-remover {
+  background: none;
+  border: none;
+  color: var(--tinta-suave);
+  font-family: var(--sans);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.25rem 0.4rem;
+  border-radius: 2px;
+}
+.btn-remover:hover { color: var(--vermelho); background: #FBEAE6; }
+
+.vazio {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: var(--tinta-suave);
+  font-family: var(--serif);
+  font-style: italic;
+}
+
+/* ---------- Carimbo de confirmação (elemento-assinatura) ---------- */
+
+dialog.carimbo-dialog {
+  border: none;
+  border-radius: 3px;
+  padding: 0;
+  background: transparent;
+  max-width: 360px;
+  width: calc(100% - 3rem);
+}
+
+dialog.carimbo-dialog::backdrop {
+  background: rgba(31, 42, 36, 0.45);
+}
+
+.carimbo-conteudo {
+  background: var(--branco);
+  border: 1px solid var(--linha);
+  border-radius: 3px;
+  padding: 2.25rem 1.75rem 1.75rem;
+  text-align: center;
+  position: relative;
+}
+
+.carimbo {
+  display: inline-block;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 3px solid var(--vermelho);
+  color: var(--vermelho);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transform: rotate(-6deg);
+  opacity: 0;
+  animation: carimbar 0.35s ease-out 0.1s forwards;
+}
+
+.carimbo.erro {
+  border-color: var(--tinta-suave);
+  color: var(--tinta);
+}
+
+@keyframes carimbar {
+  0% { opacity: 0; transform: rotate(-6deg) scale(1.8); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: rotate(-6deg) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carimbo { animation: none; opacity: 1; }
+}
+
+.carimbo-texto {
+  margin: 1.25rem 0 1.5rem;
+  color: var(--tinta-suave);
+  font-size: 0.92rem;
+}
+
+.carimbo-conteudo button.btn {
+  width: 100%;
+}
